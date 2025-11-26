@@ -1,0 +1,6 @@
+[Unit]
+Description=Update all system packages
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pacman -Syu --noconfirm
