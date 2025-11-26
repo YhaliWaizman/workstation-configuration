@@ -49,11 +49,42 @@ zinit cdreplay -q
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+# Source - https://stackoverflow.com/a
+# Posted by Stephane Chazelas, modified by community. See post 'Timeline' for change history
+# Retrieved 2025-11-26, License - CC BY-SA 4.0
+
+shift-arrow() {
+  ((REGION_ACTIVE)) || zle set-mark-command
+  zle $1
+}
+
+
+shift-left()  shift-arrow backward-char
+shift-right() shift-arrow forward-char
+shift-up()    shift-arrow up-line-or-history
+shift-down()  shift-arrow down-line-or-history
+
+zle -N shift-left
+zle -N shift-right
+zle -N shift-up
+zle -N shift-down
+
+
+
 # Keybindings
 bindkey -e
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
 bindkey '^[w' kill-region
+bindkey '^[[3~' delete-char
+bindkey ';5C' forward-word
+bindkey ';5D' backward-word
+bindkey ';6C' forward-word-match
+bindkey ';6D' backward-word-match
+bindkey ';2A' shift-up
+bindkey ';2B' shift-down
+bindkey ';2C' shift-right
+bindkey ';2D' shift-left
 
 # History
 HISTSIZE=5000
@@ -81,8 +112,23 @@ alias vim='nvim'
 alias c='clear'
 alias n="nvim"
 alias g='git'
-alias please='/usr/bin/sudo $(history -p !!)'
+alias gfp='git fetch | git pull'
+alias please='sudo $(fc -ln -1)'
 alias grep='grep --color=auto'
+
+
 # Shell integrations
 eval "$(fzf --zsh)"
 eval "$(zoxide init --cmd cd zsh)"
+
+# Auto-start or attach tmux session
+if command -v tmux &> /dev/null; then
+  # Skip if already inside tmux or in VS Code integrated terminal
+  if [ -z "$TMUX" ] && [ -z "$TERM_PROGRAM" ]; then
+    # attach to an existing session, create one if none exist
+    tmux attach -t main || tmux new -s main
+  fi
+fi
+
+
+. "$HOME/.local/share/../bin/env"
