@@ -22,6 +22,27 @@ fi
 # Source/Load zinit
 source "${ZINIT_HOME}/zinit.zsh"
 
+# Add auto-completion for kubectl.
+[[ $commands[kubectl] ]] && source <(kubectl completion zsh)
+
+# Customization for the AWS theme in oh-my-zsh.
+ZSH_THEME_AWS_PROFILE_PREFIX=""
+ZSH_THEME_AWS_PROFILE_SUFFIX=""
+ZSH_THEME_AWS_DIVIDER="🎡"
+ZSH_THEME_AWS_REGION_PREFIX=""
+ZSH_THEME_AWS_REGION_SUFFIX=""
+SHOW_AWS_PROMPT=true
+
+# Include Terraform workspace in the shell prompt.
+RPROMPT='$(tf_prompt_info)'$RPROMPT
+ZSH_THEME_TF_PROMPT_PREFIX=""
+ZSH_THEME_TF_PROMPT_SUFFIX="🎢"
+
+# Include Kubernetes information in the shell prompt.
+# Hide it on shell startup using kubeoff.
+PROMPT='$(kube_ps1)'$PROMPT
+#kubeoff
+
 # Add in Powerlevel10k
 zinit ice depth=1; zinit light romkatv/powerlevel10k
 
@@ -115,7 +136,17 @@ alias g='git'
 alias gfp='git fetch | git pull'
 alias please='sudo $(fc -ln -1)'
 alias grep='grep --color=auto'
-
+alias assume="source /usr/bin/assume"
+alias restart="source ~/.zshrc | exec zsh"
+alias zshrc="vim ~/.zshrc"
+alias kubectl=kubecolor
+alias igohr-Developer='assume "Pink-Cyclemen-DigitalPink-PRD-001/General-Developer-PS" && kubectx "hr-eks-Developer"'
+alias igodev-Developer='assume "Turkiz-Starfish-Digital-DEV-001/General-Developer-PS" && kubectx "dev-eks-Developer"'
+alias igopr-preview-Developer='assume "Turkiz-Starfish-Digital-DEV-001/General-Developer-PS" && kubectx "pr-preview-Developer"'
+alias igoapigee-Developer='assume "Turkiz-Starfish-DigitalIfrastructure-PRD-001/General-Developer-PS" && kubectx "apigee-eks-Developer"'
+alias igoinfra-Developer='assume "Turkiz-Starfish-DigitalIfrastructure-PRD-001/General-Developer-PS" && kubectx "infra-eks-Developer"'
+alias ll='ls -als'
+alias gps='git push --set-upstream origin $(git symbolic-ref --short HEAD)'
 
 # Shell integrations
 eval "$(fzf --zsh)"
